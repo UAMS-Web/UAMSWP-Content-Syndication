@@ -638,6 +638,25 @@ it('merges the posts of this site into a list from another site', function (): v
         ->and($localKey)->toBe(md5('https://local.example/wp-json/wp/v2/posts?per_page=1&_embed=').':generation-11');
 });
 
+it('keeps the local source a shortcode declares, whichever of host or site it names', function (string $attribute): void {
+    // Declaring either attribute names the local source, so the merged request must not fall back to this site.
+    newsShortcode()->local_extended_atts = [$attribute => 'https://other.example'];
+    $localKey = null;
+    when('wp_cache_get_last_changed')->justReturn('generation-13');
+    when('wp_cache_get')->alias(function (string $key, string $group) use (&$localKey): array {
+        if ($group === 'uamswp-content') {
+            $localKey = $key;
+        }
+
+        return [];
+    });
+
+    newsShortcode()->display_shortcode(newsAtts() + ['local_count' => 1]);
+
+    // The declared source, not this site's home URL, is read.
+    expect($localKey)->toBe(md5('https://other.example/wp-json/wp/v2/posts?per_page=1&_embed=').':generation-13');
+})->with(['local_host', 'local_site']);
+
 it('sends no merged request when local_count is zero', function (): void {
     // The default `local_count` of 0 leaves the merge out entirely: no local cache read and no REST dispatch.
     $remote = (object) ['title' => 'Remote only'];
