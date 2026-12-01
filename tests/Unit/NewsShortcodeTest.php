@@ -847,12 +847,17 @@ it('advertises the current Shortcake attribute names and numeric boundaries', fu
 
 it('keeps every attribute the editor form registers and sends the chosen post ID', function (): void {
     // Collect the attribute names the form registers.
-    $registered = null;
-    when('shortcode_ui_register_for_shortcode')->alias(function (string $name, array $config) use (&$registered): void {
-        $registered = $config;
+    $names = [];
+    when('shortcode_ui_register_for_shortcode')->alias(function (string $name, array $config) use (&$names): void {
+        $fields = $config['attrs'] ?? [];
+        foreach (is_array($fields) ? $fields : [] as $field) {
+            if (is_array($field) && is_string($field['attr'] ?? null)) {
+                $names[] = $field['attr'];
+            }
+        }
     });
     newsShortcode()->build_shortcake();
-    $names = array_column(is_array($registered) ? $registered['attrs'] : [], 'attr');
+    expect($names)->toContain('output', 'id');
 
     // Give each form attribute a value and confirm the shortcode keeps every one of them.
     $given = array_fill_keys($names, '1234');
@@ -871,6 +876,7 @@ it('keeps every attribute the editor form registers and sends the chosen post ID
     when('wp_remote_retrieve_response_code')->justReturn(200);
     when('wp_remote_retrieve_body')->justReturn('[]');
     when('wp_cache_set')->justReturn(true);
+
     newsShortcode()->display_shortcode(newsAtts() + ['output' => 'full', 'id' => '1234']);
     parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
     expect($query['filter']['p'] ?? null)->toBe('1234');
