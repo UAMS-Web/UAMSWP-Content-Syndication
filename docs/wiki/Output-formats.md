@@ -1,6 +1,6 @@
 # Output formats
 
-Written against v1.4.5.4.
+Written against v1.4.5.5.
 
 The `output` attribute picks how the posts are printed. Every printed format is wrapped in `<div class="uamswp-content-syndication-wrapper">`, skips the first `offset` posts, and escapes titles and links. Excerpts and content pass through `wp_kses_post()`. The `excerpts`, `cards` and `full` formats add schema.org `NewsArticle` microdata to each item.
 

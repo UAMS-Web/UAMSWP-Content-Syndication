@@ -1,6 +1,6 @@
 # Your first news list
 
-Written against v1.4.5.4.
+Written against v1.4.5.5.
 
 At the end of this page, a page on your site shows the five newest headlines from another WordPress site, each linking to the article on that site.
 
