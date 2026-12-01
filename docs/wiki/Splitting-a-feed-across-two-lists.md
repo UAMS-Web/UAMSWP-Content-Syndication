@@ -1,6 +1,6 @@
 # Splitting a feed across two lists
 
-Written against v1.4.5.4.
+Written against v1.4.5.5.
 
 A news page often features the newest article as a card and lists the next few as headlines. Two shortcodes on the same page do it, the second skipping what the first showed with `offset`.
 

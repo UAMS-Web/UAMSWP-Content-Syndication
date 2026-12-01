@@ -1,6 +1,6 @@
 # Shortcode attributes
 
-Written against v1.4.5.4.
+Written against v1.4.5.5.
 
 Every attribute `[uamswp_news]` accepts, grouped by what it controls. All are optional. An attribute not listed here is dropped. The defaults are declared in `$defaults_atts` in [`includes/class-uams-syndicate-shortcode-base.php`](https://github.com/UAMS-Web/UAMSWP-Content-Syndication/blob/master/includes/class-uams-syndicate-shortcode-base.php), and the `uamswp_content_syndicate_default_atts` filter can change them site-wide ([Filters and actions](Filters-and-actions.md)).
 

@@ -1,6 +1,6 @@
 # Editor form
 
-Written against v1.4.5.4.
+Written against v1.4.5.5.
 
 The plugin can register a form for `[uamswp_news]` with Shortcake (Shortcode UI), so an editor fills in fields instead of typing attributes. The form appears only when a class named `UAMS_Shortcakes` exists, which another UAMS plugin provides; without it, type the shortcode by hand.
 
