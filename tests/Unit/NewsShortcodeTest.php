@@ -625,6 +625,7 @@ it('merges the posts of this site into a list from another site', function (): v
         if ($group === 'uamswp_news') {
             return [10 => $remote];
         }
+
         $localKey = $key;
 
         return [20 => $local];
