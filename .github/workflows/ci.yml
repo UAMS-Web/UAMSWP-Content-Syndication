@@ -45,8 +45,8 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    # Pinned to the v0.20.0 tag.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.20.0
+    # Pinned to the v0.28.1 tag.
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.1
     with:
       linux-only: true
       all-platform-jobs: pest
