@@ -14,7 +14,37 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    // Words a few files must spell as a tool or vendor does. Each entry is scoped to those files so the
+    // word stays unknown everywhere else (#111). The line below admits them in this file only.
+    // cspell:ignore analyse pestphp healthcheck shivammathur mariadbd pphoto
+    "overrides": [
+        {
+            // PHPStan's own subcommand and config key, spelled the British way by the tool.
+            "filename": ["composer.json", "phpstan.neon.dist"],
+            "words": ["analyse"]
+        },
+        {
+            // The Composer vendor name of Pest and its plugins.
+            "filename": ["composer.json", "phpstan.neon.dist"],
+            "words": ["pestphp"]
+        },
+        {
+            // The owner of the shivammathur/setup-php action, and the healthcheck.sh script the MariaDB
+            // service image ships.
+            "filename": [".github/**"],
+            "words": ["healthcheck", "shivammathur"]
+        },
+        {
+            // The MariaDB server binary's name.
+            "filename": [".amp/services.yaml", "tests/Integration/README.md"],
+            "words": ["mariadbd"]
+        },
+        {
+            // A field name in the upstream people feed that the retired shortcode code reads.
+            "filename": ["includes/_unused/**"],
+            "words": ["pphoto"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
