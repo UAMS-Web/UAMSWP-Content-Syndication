@@ -47,6 +47,7 @@ arpoisoncenter
 Arrayable
 arthroplasty
 assertable
+atts
 augmentable
 authorizable
 autoloaded
@@ -162,6 +163,7 @@ Externship
 Fa'afafine
 facetwp
 fatals
+featuredmedia
 fieldset
 fieldtype
 fieldtype's
@@ -180,6 +182,7 @@ freehtml
 freemius
 frmpro
 frontmatter
+fullcontent
 futtta
 fwrite
 gcid
@@ -254,6 +257,8 @@ idhi
 IDML
 IDOR
 ilivehealthy
+imagealt
+imagecaption
 imagedata
 imagename
 Imagick
@@ -271,6 +276,7 @@ insteadof
 institutionalcomplex
 Interventional
 intests
+intval
 invokable
 iphash
 IPTC
@@ -421,6 +427,7 @@ pmxi
 popen
 postalcode
 postconditions
+postid
 postparse
 Postsecondary
 ppid
@@ -568,6 +575,8 @@ testkit
 Texstyle
 textureize
 throughs
+thumbalt
+thumbcaption
 thumburl
 tidio
 timjossund
@@ -588,6 +597,7 @@ uamshealth
 uamshealthmu
 uamsnow
 uamspeople
+UAMSWP
 uamswppusher
 uasys
 ueberdosis
@@ -672,6 +682,7 @@ wpnonce
 wppusher
 wptests
 WRAPPABLE
+wsuwp
 xmlreader
 xmlwriter
 xmpp

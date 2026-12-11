@@ -112,11 +112,27 @@ jobs:
           WP_MULTISITE: '1'
         run: tests/Integration/vendor/bin/phpunit -c tests/Integration/phpunit.xml
 
+  # The spell check, as the synced spell-check skill ships it: `npm run spell` runs cspell with
+  # `cspell.json` and `project-words.txt`, and fails when it checks fewer files than
+  # `MINIMUM_FILES` in `scripts/spell.mjs`. It needs no PHP.
+  spell:
+    name: Spell check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run spell
+
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and
   # every plain job.
   ci:
     name: CI
-    needs: [checks, integration]
+    needs: [checks, integration, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

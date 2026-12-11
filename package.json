@@ -1,0 +1,9 @@
+{
+    "private": true,
+    "scripts": {
+        "spell": "node scripts/spell.mjs"
+    },
+    "devDependencies": {
+        "cspell": "^10.7.0"
+    }
+}

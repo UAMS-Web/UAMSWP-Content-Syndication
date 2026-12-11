@@ -3,3 +3,4 @@
 /tests/Integration/vendor/
 /.amp/state/
 /.amp/portals/
+/node_modules/
