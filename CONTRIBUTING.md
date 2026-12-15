@@ -95,6 +95,8 @@ The `CI` workflow runs on every pull request and push to `master`. It calls the 
 
 The aggregate `CI` check fails unless the chain and the integration job both succeed, including every operating-system leg; a skipped or cancelled job does not count as passing. `master` requires `CI`, `Attribution footer` and `Closing keywords`. Full mutation validation remains a deliberate local run rather than a remote CI job.
 
+The `Check commit session links` workflow runs on every pull request. Its `Commit session links` job reads each of the pull request's commit messages and fails when a trailer carries a tool session URL. A `Co-authored-by` trailer naming the tool is allowed. The workflow is a copy of the synced template in `.claude/skills/writing-pull-requests/templates/`; change it in `UAMS-Web/uams-claude-skills`, never here. The job is not a required check.
+
 Run the local checks before pushing, then open the pull request as a draft. Mark it ready only after every remote check on its current head succeeds.
 
 ## The PHP floor
