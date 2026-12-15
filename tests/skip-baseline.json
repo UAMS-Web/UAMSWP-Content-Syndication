@@ -1,0 +1,9 @@
+{
+    "_comment": "Read by the chain's pest job through check-skip-baseline.php. Raising `expected` is a reviewable change; the pull request says why each new skip is correct.",
+    "bands": {
+        "suite": {
+            "expected": 0,
+            "why": "The unit suite (composer test, 114 tests) skips no test on 2026-12-15."
+        }
+    }
+}
