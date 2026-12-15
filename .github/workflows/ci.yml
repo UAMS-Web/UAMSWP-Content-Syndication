@@ -50,7 +50,8 @@ jobs:
     with:
       linux-only: true
       all-platform-jobs: pest
-      mutate-ignore-paths: includes
+      # The annotation check scans every path the mutation job mutates (#120).
+      mutate-ignore-paths: includes uamswp-content-syndication.php
       mutate-paths: includes uamswp-content-syndication.php
       floor-lint: true
       floor-lint-php: '8.2'

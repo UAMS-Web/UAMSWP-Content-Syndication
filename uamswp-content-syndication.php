@@ -18,13 +18,12 @@ if (! defined('WPINC')) {
 }
 
 // This plugin uses namespaces and requires PHP 5.3 or greater.
+// The notice inside is unreachable on the supported PHP 8.2 floor, so no test can run it. The
+// marker sits on the `if` because the plugin still mutates the statement a marker is attached
+// to; the version predicate stays mutable, as none of the names below applies to it.
+// @pest-mutate-ignore: RemoveFunctionCall, EmptyStringToNotEmpty, ConcatRemoveLeft, ConcatRemoveRight, ConcatSwitchSides
 if (version_compare(PHP_VERSION, '5.3', '<')) {
-    /*
-     * This notice is unreachable on the supported PHP 8.2 floor. Keep the
-     * version predicate mutable; only the unreachable notice is equivalent.
-     * @pest-mutate-ignore
-     */
-    add_action('admin_notices', create_function('', // phpcs:ignore WordPress.PHP.RestrictedPHPFunctions.create_function_create_function -- @pest-mutate-ignore
+    add_action('admin_notices', create_function('', // phpcs:ignore WordPress.PHP.RestrictedPHPFunctions.create_function_create_function
         "echo '<div class=\"error\"><p>".__('UAMSWP Content Syndicate requires PHP 5.3 to function properly. Please upgrade PHP or deactivate the plugin.', 'wsuwp-content-syndicate')."</p></div>';"));
 
     return;
