@@ -4,7 +4,8 @@ name: CI
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job, so this plugin does not carry a copy that drifts. The call switches on the
-# two jobs only a plugin runs (`floor-lint`, `download-archive`), runs on Linux only except
+# two jobs only a plugin runs (`floor-lint`, `download-archive`) and the `guard` job, which
+# fails when a tracked path looks like a secret or personal data (#125), runs on Linux only except
 # for Pest, mutates the PHP files a pull request or push changes (the whole plugin on a manual
 # or weekly scheduled run) with `composer mutate`, and runs the unit suite as `composer test:unit`.
 # `all-platform-jobs: pest` keeps the unit suite on Linux, macOS and Windows (#20); the chain
@@ -57,6 +58,8 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      # The repository is public, so a tracked export or key file is published on push (#125).
+      guard: true
       pest-command: composer test:unit
 
   # The WordPress integration suite, a plain job beside the call as the chain's header asks:
