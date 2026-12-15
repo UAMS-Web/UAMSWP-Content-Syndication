@@ -11,3 +11,7 @@ The canonical record of closed decisions, their reasoning, and rejected alternat
 **Rejected.** Deleting the files changes the download and risks external manual includes. Testing the retired implementations requires isolated processes for duplicate classes and maintains behavior the plugin does not register. Retired code remaining in downloads is an accepted cost, not a claim that it is covered.
 
 **Companion.** [UAMS-Web/UAMSWP-Content-Syndication#11](https://github.com/UAMS-Web/UAMSWP-Content-Syndication/issues/11), which remains a single coverage issue.
+
+## 2026-10-01 Probe entry dated before the first
+
+**Decision.** Temporary probe for the order check; removed in the next commit.
