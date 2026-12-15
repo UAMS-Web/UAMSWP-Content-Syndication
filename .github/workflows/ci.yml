@@ -6,8 +6,8 @@ name: CI
 # `checks` job, so this plugin does not carry a copy that drifts. The call switches on the
 # two jobs only a plugin runs (`floor-lint`, `download-archive`) and the `guard` job, which
 # fails when a tracked path looks like a secret or personal data (#125), runs on Linux only except
-# for Pest, mutates the PHP files a pull request or push changes (the whole plugin on a manual
-# or weekly scheduled run) with `composer mutate`, and runs the unit suite with the chain's default
+# for Pest, mutates the PHP files a pull request or push changes (the whole plugin but `includes/_unused` on a
+# manual or weekly scheduled run) with `composer mutate`, and runs the unit suite with the chain's default
 # `composer test` (`@test:unit`), which keeps the job's skip-baseline check against
 # `tests/skip-baseline.json` and its slowest-class check (#124).
 # `all-platform-jobs: pest` keeps the unit suite on Linux, macOS and Windows (#20); the chain
@@ -54,9 +54,13 @@ jobs:
     with:
       linux-only: true
       all-platform-jobs: pest
-      # The annotation check scans every path the mutation job mutates (#120).
+      # The annotation check scans every path the mutation job mutates (#120), and
+      # includes/_unused as well, which holds no annotation.
       mutate-ignore-paths: includes uamswp-content-syndication.php
-      mutate-paths: includes uamswp-content-syndication.php
+      # The chain reads these as git pathspecs and hands `composer mutate` the files they
+      # list through --path, so the script's --ignore=includes/_unused never sees them; the
+      # exclude pathspec keeps the dead files there out of every pass (#130).
+      mutate-paths: includes uamswp-content-syndication.php :(exclude)includes/_unused
       floor-lint: true
       floor-lint-php: '8.2'
       download-archive: true
