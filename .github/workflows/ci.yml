@@ -129,11 +129,26 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
+  # The decision log order check, as the synced decision-log skill ships it: `docs/DECISIONS.md`
+  # must run oldest first with a blank line before each dated heading, which a `merge=union`
+  # merge can break (#121). The script is `composer test:decisions` run on Node alone; it needs
+  # no PHP and no installed packages.
+  decisions:
+    name: Decision log order
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
+
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and
   # every plain job.
   ci:
     name: CI
-    needs: [checks, integration, spell]
+    needs: [checks, integration, spell, decisions]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
