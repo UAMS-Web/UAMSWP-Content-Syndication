@@ -50,7 +50,7 @@ jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
     # Pinned to the v0.28.2 tag.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.30.1
     with:
       linux-only: true
       all-platform-jobs: pest
