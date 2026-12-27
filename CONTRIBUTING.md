@@ -99,7 +99,7 @@ The `CI` workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs 
   - `No emoji in durable records`: no emoji in `.claude/`, `docs/`, `.github/`, `README.md`, `AGENTS.md` or `CLAUDE.md`.
   - `Aggregate needs`: the `needs:` list of `CI` names every job in the workflow.
   - `Pint`, `Rector` and `PHPStan`: formatting, refactoring rules and static analysis.
-  - `Floor lint (PHP 8.2)`: every PHP file parses on the PHP 8.2 floor (`scripts/lint-floor.php`).
+  - `Floor lint (PHP 8.2)`: every PHP file the download holds parses on the PHP 8.2 floor (`scripts/lint-floor.php`).
   - `Download archive`: the download built from `.gitattributes` holds exactly what the plugin runs.
   - `Guard against tracked secrets or personal data`: fails when a tracked path looks like a key, an export or personal data, since the repository is public (#125).
   - `Pest`: the unit suite through `composer test` (`@test:unit`), with the job's skip-baseline check against `tests/skip-baseline.json` and its slowest-class check (#124), on Linux, macOS and Windows.
