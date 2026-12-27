@@ -1,7 +1,5 @@
 # What the plugin does
 
-Written against v1.4.5.5.
-
 The plugin registers one shortcode, `[uamswp_news]`. Where the shortcode appears, the plugin requests a list of posts from a WordPress REST API, keeps a subset of each post's data, and prints it in the format the `output` attribute names. It adds no settings screen and stores nothing in the database.
 
 ## When it loads
