@@ -12,16 +12,24 @@ class UAMS_Syndicate_Shortcode_News extends UAMS_Syndicate_Shortcode_Base
         parent::construct();
         add_action('wp_enqueue_scripts', [$this, 'enqueue_syndication_stylesheet']);
         // ShortcakeTest runs this branch in a separate process, which a coverage run cannot see, so
-        // its mutants read as uncovered; that test pins each hook and asset call.
-        // @pest-mutate-ignore: RemoveArrayItem, RemoveFunctionCall
+        // the call reads as uncovered; that test fails without it.
         if (class_exists('UAMS_Shortcakes')) {
-            add_action('admin_init', [$this, 'build_shortcake']);
-            add_editor_style(plugins_url('/css/uams-syndication-admin.css', __DIR__));
-            add_action('enqueue_shortcode_ui', function (): void {
-                wp_enqueue_script('uams_syndications_editor_js', plugins_url('/js/uams-syndication-shortcake.js', __DIR__));
-            });
+            // owner: @joshdaugherty, review: 2027-01-26
+            $this->register_shortcake(); // @pest-mutate-ignore: RemoveMethodCall
         }
         // add_action( 'admin_init', array( $this, 'enqueue_syndication_stylesheet_admin' ) );
+    }
+
+    /**
+     * Register the Shortcake editor interface, its editor style and its script.
+     */
+    public function register_shortcake(): void
+    {
+        add_action('admin_init', [$this, 'build_shortcake']);
+        add_editor_style(plugins_url('/css/uams-syndication-admin.css', __DIR__));
+        add_action('enqueue_shortcode_ui', function (): void {
+            wp_enqueue_script('uams_syndications_editor_js', plugins_url('/js/uams-syndication-shortcake.js', __DIR__));
+        });
     }
 
     /**
@@ -190,9 +198,9 @@ class UAMS_Syndicate_Shortcode_News extends UAMS_Syndicate_Shortcode_Base
             $atts['count'] = $this->absint_att($atts, 'count') + $this->absint_att($atts, 'offset');
         }
         if ($atts['count']) {
-            // At exactly 100 both branches normalize to the same request count.
-            // @pest-mutate-ignore: GreaterToGreaterOrEqual, DecrementInteger
-            $count = ($this->absint_att($atts, 'count') > 100)
+            // At exactly 100 both branches normalize to the same request count. The returned cap stays mutable.
+            // owner: @joshdaugherty, review: 2027-01-26
+            $count = ($this->absint_att($atts, 'count') > 100) // @pest-mutate-ignore: GreaterToGreaterOrEqual, DecrementInteger
                 ? 100
                 : $this->absint_att($atts, 'count');
             $request_url = add_query_arg([
@@ -262,8 +270,8 @@ class UAMS_Syndicate_Shortcode_News extends UAMS_Syndicate_Shortcode_Base
                 $request = $this->build_initial_request($local_url, $local_atts);
                 $request_url = $this->build_taxonomy_filters($local_atts, $request['url']);
                 // Keep the returned cap mutable, ignoring only the equivalent boundary.
-                // @pest-mutate-ignore: GreaterToGreaterOrEqual, DecrementInteger
-                $local_count = ($this->absint_att($local_atts, 'count') > 100)
+                // owner: @joshdaugherty, review: 2027-01-26
+                $local_count = ($this->absint_att($local_atts, 'count') > 100) // @pest-mutate-ignore: GreaterToGreaterOrEqual, DecrementInteger
                     ? 100
                     : $this->absint_att($local_atts, 'count');
                 $request_url = add_query_arg([
