@@ -22,24 +22,42 @@ class UAMS_Syndicate_Shortcode_Base
      */
     // The mutation run reports these initializers as uncovered although the defaults test pins every value:
     // changing one default fails that test. The run cannot attribute a property initializer to a test.
-    // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty, DecrementInteger, IncrementInteger, FalseToTrue
+    // One marker per entry, so each covers that entry alone; it follows the entry, because
+    // the plugin still mutates the node a marker sits above.
     public $defaults_atts = [
-        'object' => 'json_data',
-        'output' => 'json',
-        'host' => 'news.uams.edu', // originally 'uamshealth.com'
-        'scheme' => 'https',
-        'site' => '',
-        'site_category_slug' => '',
-        'advanced_cat' => '',
-        'tag' => '',
-        'style' => '',
-        'query' => 'posts',
-        'local_count' => 0,
-        'count' => false,
-        'date_format' => 'F j, Y',
-        'offset' => 0,
-        'cache_bust' => '',
-        'id' => '',
+        // owner: @joshdaugherty, review: 2027-01-26
+        'object' => 'json_data', // @pest-mutate-ignore: RemoveArrayItem
+        // owner: @joshdaugherty, review: 2027-01-26
+        'output' => 'json', // @pest-mutate-ignore: RemoveArrayItem
+        // 'host' was originally 'uamshealth.com'.
+        // owner: @joshdaugherty, review: 2027-01-26
+        'host' => 'news.uams.edu', // @pest-mutate-ignore: RemoveArrayItem
+        // owner: @joshdaugherty, review: 2027-01-26
+        'scheme' => 'https', // @pest-mutate-ignore: RemoveArrayItem
+        // owner: @joshdaugherty, review: 2027-01-26
+        'site' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'site_category_slug' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'advanced_cat' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'tag' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'style' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'query' => 'posts', // @pest-mutate-ignore: RemoveArrayItem
+        // owner: @joshdaugherty, review: 2027-01-26
+        'local_count' => 0, // @pest-mutate-ignore: RemoveArrayItem, DecrementInteger, IncrementInteger
+        // owner: @joshdaugherty, review: 2027-01-26
+        'count' => false, // @pest-mutate-ignore: RemoveArrayItem, FalseToTrue
+        // owner: @joshdaugherty, review: 2027-01-26
+        'date_format' => 'F j, Y', // @pest-mutate-ignore: RemoveArrayItem
+        // owner: @joshdaugherty, review: 2027-01-26
+        'offset' => 0, // @pest-mutate-ignore: RemoveArrayItem, DecrementInteger, IncrementInteger
+        // owner: @joshdaugherty, review: 2027-01-26
+        'cache_bust' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
+        // owner: @joshdaugherty, review: 2027-01-26
+        'id' => '', // @pest-mutate-ignore: RemoveArrayItem, EmptyStringToNotEmpty
     ];
 
     /**

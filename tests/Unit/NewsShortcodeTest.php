@@ -11,6 +11,7 @@ declare(strict_types=1);
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 
+use function Brain\Monkey\Actions\expectAdded;
 use function Brain\Monkey\Filters\expectApplied;
 use function Brain\Monkey\Functions\stubEscapeFunctions;
 use function Brain\Monkey\Functions\stubTranslationFunctions;
@@ -863,6 +864,40 @@ it('enqueues News styles only when the current post contains its shortcode', fun
     newsShortcode()->enqueue_syndication_stylesheet();
     expect(true)->toBeTrue();
 })->with([[false, false], [true, false], [true, true]]);
+
+/**
+ * ShortcakeTest runs the constructor branch that calls this method, in a process
+ * a coverage run cannot see; this test covers the method's own lines.
+ */
+it('registers the Shortcake interface, its editor style and its script', function (): void {
+    when('plugins_url')->returnArg();
+
+    // The shared stub above is already in place, and only another `when()` replaces it.
+    $editorStyles = [];
+    when('add_editor_style')->alias(function (string $url) use (&$editorStyles): void {
+        $editorStyles[] = $url;
+    });
+
+    Functions\expect('wp_enqueue_script')->once()->with('uams_syndications_editor_js', '/js/uams-syndication-shortcake.js');
+
+    // Keep the callback, so the script it enqueues is asserted as well as its hook.
+    $enqueue = null;
+    expectAdded('enqueue_shortcode_ui')->once()->with(Mockery::on(function (mixed $callback) use (&$enqueue): bool {
+        $enqueue = $callback;
+
+        return $callback instanceof Closure;
+    }));
+
+    newsShortcode()->register_shortcake();
+
+    expect(has_action('admin_init', [newsShortcode(), 'build_shortcake']))->toBe(10)
+        ->and($editorStyles)->toBe(['/css/uams-syndication-admin.css'])
+        ->and($enqueue)->toBeInstanceOf(Closure::class);
+
+    if ($enqueue instanceof Closure) {
+        $enqueue();
+    }
+});
 
 it('advertises the current Shortcake attribute names and numeric boundaries', function (): void {
     // Capture the UI's public registration data without loading Shortcake.

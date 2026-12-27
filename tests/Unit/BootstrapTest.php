@@ -25,7 +25,7 @@ beforeEach(function (): void {
 });
 
 /**
- * The eight notice-body mutants inside PHP_VERSION < 5.3 are equivalent for
+ * The two notice-body mutants inside PHP_VERSION < 5.3 are equivalent for
  * every supported PHP (8.2+): no shortcode input can enter that branch. The
  * notice expression alone is ignored; negating its version predicate must
  * still fail this test. The legacy notice remains in the shipped plugin.
