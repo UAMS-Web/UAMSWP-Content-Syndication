@@ -871,7 +871,13 @@ it('enqueues News styles only when the current post contains its shortcode', fun
  */
 it('registers the Shortcake interface, its editor style and its script', function (): void {
     when('plugins_url')->returnArg();
-    Functions\expect('add_editor_style')->once()->with('/css/uams-syndication-admin.css');
+
+    // The shared stub above is already in place, and only another `when()` replaces it.
+    $editorStyles = [];
+    when('add_editor_style')->alias(function (string $url) use (&$editorStyles): void {
+        $editorStyles[] = $url;
+    });
+
     Functions\expect('wp_enqueue_script')->once()->with('uams_syndications_editor_js', '/js/uams-syndication-shortcake.js');
 
     // Keep the callback, so the script it enqueues is asserted as well as its hook.
@@ -885,6 +891,7 @@ it('registers the Shortcake interface, its editor style and its script', functio
     newsShortcode()->register_shortcake();
 
     expect(has_action('admin_init', [newsShortcode(), 'build_shortcake']))->toBe(10)
+        ->and($editorStyles)->toBe(['/css/uams-syndication-admin.css'])
         ->and($enqueue)->toBeInstanceOf(Closure::class);
 
     if ($enqueue instanceof Closure) {
