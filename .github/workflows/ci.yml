@@ -49,7 +49,7 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    # Pinned to the v0.28.2 tag.
+    # Pinned to the v0.39.6 tag.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
       linux-only: true

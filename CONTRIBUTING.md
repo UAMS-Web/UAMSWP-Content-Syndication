@@ -97,13 +97,14 @@ The `CI` workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs 
   - `Composer validate (composer.lock freshness)`: `composer.json` is valid and `composer.lock` matches it.
   - `Synced files (no hand-edited rules or skills)`: the files the shared sync delivers match their source.
   - `No emoji in durable records`: no emoji in `.claude/`, `docs/`, `.github/`, `README.md`, `AGENTS.md` or `CLAUDE.md`.
+  - `No em dashes in durable records`: no em dash (`U+2014`) in the same files, apart from the exceptions the synced `no-em-dashes` rule lists.
   - `Aggregate needs`: the `needs:` list of `CI` names every job in the workflow.
   - `Pint`, `Rector` and `PHPStan`: formatting, refactoring rules and static analysis.
   - `Floor lint (PHP 8.2)`: every PHP file the download holds parses on the PHP 8.2 floor (`scripts/lint-floor.php`).
   - `Download archive`: the download built from `.gitattributes` holds exactly what the plugin runs.
   - `Guard against tracked secrets or personal data`: fails when a tracked path looks like a key, an export or personal data, since the repository is public (#125).
   - `Pest`: the unit suite through `composer test` (`@test:unit`), with the job's skip-baseline check against `tests/skip-baseline.json` and its slowest-class check (#124), on Linux, macOS and Windows.
-  - `Mutation`: `Mutation annotations (none inert)` checks every `@pest-mutate-ignore` annotation still suppresses something; `Mutation score (changed files, with PCOV)` mutates the PHP files a pull request or push changes, and the weekly and manual runs mutate the whole plugin except `includes/_unused`. `Plan the mutation shards` and `Coverage report for the mutation shards` prepare it.
+  - `Mutation`: `Mutation annotations (none inert)` checks every `@pest-mutate-ignore` annotation still suppresses something; `Mutation annotations (breadth)` checks no annotation removes more than one mutant of a mutator it names; `Mutation score (changed files, with PCOV)` mutates the PHP files a pull request or push changes, and the weekly and manual runs mutate the whole plugin except `includes/_unused`. `Plan the mutation shards` and `Coverage report for the mutation shards` prepare it.
   - `Changed tests against base`: runs a pull request's changed test files against the base branch's source and reports each one; it fails only when the comparison cannot run.
   - `Chain result`: the chain's own verdict over its jobs.
 
