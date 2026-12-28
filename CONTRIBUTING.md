@@ -115,6 +115,8 @@ The `CI` workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs 
 
 The aggregate `CI` check `needs:` all four (`checks`, `integration`, `spell`, `decisions`) and fails unless every one succeeds, including every operating-system leg; a skipped or cancelled job does not count as passing. `master` requires `CI`, `Attribution footer` and `Closing keywords`.
 
+The `Check commit session links` workflow runs on every pull request. Its `Commit session links` job reads each of the pull request's commit messages and fails when a trailer carries a tool session URL. A `Co-authored-by` trailer naming the tool is allowed. The workflow is a copy of the synced template in `.claude/skills/writing-pull-requests/templates/`; change it in `UAMS-Web/uams-claude-skills`, never here. The job is not a required check.
+
 Run the local checks before pushing, then open the pull request as a draft. Mark it ready only after every remote check on its current head succeeds.
 
 ## The PHP floor
