@@ -4,9 +4,12 @@ name: CI
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job, so this plugin does not carry a copy that drifts. The call switches on the
-# two jobs only a plugin runs (`floor-lint`, `download-archive`), runs on Linux only except
-# for Pest, mutates the PHP files a pull request or push changes (the whole plugin on a manual
-# or weekly scheduled run) with `composer mutate`, and runs the unit suite as `composer test:unit`.
+# two jobs only a plugin runs (`floor-lint`, `download-archive`) and the `guard` job, which
+# fails when a tracked path looks like a secret or personal data (#125), runs on Linux only except
+# for Pest, mutates the PHP files a pull request or push changes (the whole plugin but `includes/_unused` on a
+# manual or weekly scheduled run) with `composer mutate`, and runs the unit suite with the chain's default
+# `composer test` (`@test:unit`), which keeps the job's skip-baseline check against
+# `tests/skip-baseline.json` and its slowest-class check (#124).
 # `all-platform-jobs: pest` keeps the unit suite on Linux, macOS and Windows (#20); the chain
 # classifies Pint, Rector and PHPStan as giving the same result on any platform. `phpcs` stays
 # off: this plugin has no PHPCS configuration. The chain's own header lists every input.
@@ -18,7 +21,8 @@ name: CI
 #
 # What the plugin carries for the call, because the called jobs check out this repository:
 # `.github/actions/setup/action.yml`, the synced `.claude/skills` scripts, the Composer
-# scripts `test:pint`, `test:refactor`, `stan` and `test:unit`, and `scripts/lint-floor.php`.
+# scripts `test:pint`, `test:refactor`, `stan`, `test` and `test:unit`, `tests/skip-baseline.json`,
+# and `scripts/lint-floor.php`.
 # The setup action also installs the isolated `tests/Integration` lock: PHPStan scans the
 # WordPress test classes from it, and the unit suite's integration-bootstrap checks need it.
 
@@ -45,19 +49,24 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    # Pinned to the v0.28.2 tag.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
+    # Pinned to the v0.39.6 tag.
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
       linux-only: true
       all-platform-jobs: pest
-      # The annotation check scans every path the mutation job mutates (#120).
+      # The annotation check scans every path the mutation job mutates (#120), and
+      # includes/_unused as well, which holds no annotation.
       mutate-ignore-paths: includes uamswp-content-syndication.php
-      mutate-paths: includes uamswp-content-syndication.php
+      # The chain reads these as git pathspecs and hands `composer mutate` the files they
+      # list through --path, so the script's --ignore=includes/_unused never sees them; the
+      # exclude pathspec keeps the dead files there out of every pass (#130).
+      mutate-paths: includes uamswp-content-syndication.php :(exclude)includes/_unused
       floor-lint: true
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
-      pest-command: composer test:unit
+      # The repository is public, so a tracked export or key file is published on push (#125).
+      guard: true
 
   # The WordPress integration suite, a plain job beside the call as the chain's header asks:
   # PHPUnit 9.6 from the isolated `tests/Integration` lock, against the matched WordPress 6.8.3
@@ -129,11 +138,26 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
+  # The decision log order check, as the synced decision-log skill ships it: `docs/DECISIONS.md`
+  # must run oldest first with a blank line before each dated heading, which a `merge=union`
+  # merge can break (#121). The script is `composer test:decisions` run on Node alone; it needs
+  # no PHP and no installed packages.
+  decisions:
+    name: Decision log order
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node .claude/skills/decision-log/scripts/check-decision-log-order.mjs
+
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and
   # every plain job.
   ci:
     name: CI
-    needs: [checks, integration, spell]
+    needs: [checks, integration, spell, decisions]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

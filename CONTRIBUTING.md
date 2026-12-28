@@ -91,9 +91,29 @@ composer test:pint
 
 ## Remote checks
 
-The `CI` workflow runs on every pull request and push to `master`. It calls the shared chain in `UAMS-Web/uams-ci-workflows`, which checks the synced files and that `composer.lock` matches `composer.json`, installs both locked dependency sets, and runs Pint, Rector, PHPStan, the PHP 8.2 floor lint, the download archive check and the Pest unit suite (`composer test:unit`). Pest runs on Linux, macOS and Windows; the other chain jobs run on Linux. The chain installs the newest PHP 8.4 release, and `config.platform.php` in `composer.json` resolves the dependencies for PHP 8.4.27. A separate Linux job beside the chain, `WordPress integration`, runs the WordPress 6.8.3 integration fixture on PHP 8.4.27 against disposable MariaDB 10.11.19, single-site followed by multisite against one isolated database.
+The `CI` workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every pull request, on every push to `master`, every Monday at 07:17 UTC, and on a manual run. It has four jobs and the aggregate `CI` check:
 
-The aggregate `CI` check fails unless the chain and the integration job both succeed, including every operating-system leg; a skipped or cancelled job does not count as passing. `master` requires `CI`, `Attribution footer` and `Closing keywords`. Full mutation validation remains a deliberate local run rather than a remote CI job.
+- **`checks`** calls the shared chain in `UAMS-Web/uams-ci-workflows`. Its checks report as `checks / <job>`:
+  - `Composer validate (composer.lock freshness)`: `composer.json` is valid and `composer.lock` matches it.
+  - `Synced files (no hand-edited rules or skills)`: the files the shared sync delivers match their source.
+  - `No emoji in durable records`: no emoji in `.claude/`, `docs/`, `.github/`, `README.md`, `AGENTS.md` or `CLAUDE.md`.
+  - `No em dashes in durable records`: no em dash (`U+2014`) in the same files, apart from the exceptions the synced `no-em-dashes` rule lists.
+  - `Aggregate needs`: the `needs:` list of `CI` names every job in the workflow.
+  - `Pint`, `Rector` and `PHPStan`: formatting, refactoring rules and static analysis.
+  - `Floor lint (PHP 8.2)`: every PHP file the download holds parses on the PHP 8.2 floor (`scripts/lint-floor.php`).
+  - `Download archive`: the download built from `.gitattributes` holds exactly what the plugin runs.
+  - `Guard against tracked secrets or personal data`: fails when a tracked path looks like a key, an export or personal data, since the repository is public (#125).
+  - `Pest`: the unit suite through `composer test` (`@test:unit`), with the job's skip-baseline check against `tests/skip-baseline.json` and its slowest-class check (#124), on Linux, macOS and Windows.
+  - `Mutation`: `Mutation annotations (none inert)` checks every `@pest-mutate-ignore` annotation still suppresses something; `Mutation annotations (breadth)` checks each annotation removes exactly one mutant of each mutator it names; `Mutation score (changed files, with PCOV)` mutates the PHP files a pull request or push changes, and the weekly and manual runs mutate the whole plugin except `includes/_unused`. `Plan the mutation shards` and `Coverage report for the mutation shards` prepare it.
+  - `Changed tests against base`: runs a pull request's changed test files against the base branch's source and reports each one; it fails only when the comparison cannot run.
+  - `Chain result`: the chain's own verdict over its jobs.
+
+  The chain's other jobs (among them PHP lint on the development PHP, PHPCS, JavaScript tests, a Vite build, the encoding guard and the mutation tooling smoke test) are switched off for this plugin and report `skipped`. Every chain job but Pest runs on Linux only. The chain installs the newest PHP 8.4 release, and `config.platform.php` in `composer.json` resolves the dependencies for PHP 8.4.27.
+- **`WordPress integration`** runs the WordPress 6.8.3 integration fixture on PHP 8.4.27 against disposable MariaDB 10.11.19, single-site followed by multisite against one isolated database.
+- **`Spell check`** runs `npm run spell`: cspell over the repository with `cspell.json` and `project-words.txt`, failing when it checks fewer files than `MINIMUM_FILES` in `scripts/spell.mjs`.
+- **`Decision log order`** checks that `docs/DECISIONS.md` runs oldest first with a blank line before each dated heading, which a `merge=union` merge can break (#121).
+
+The aggregate `CI` check `needs:` all four (`checks`, `integration`, `spell`, `decisions`) and fails unless every one succeeds, including every operating-system leg; a skipped or cancelled job does not count as passing. `master` requires `CI`, `Attribution footer` and `Closing keywords`.
 
 The `Check commit session links` workflow runs on every pull request. Its `Commit session links` job reads each of the pull request's commit messages and fails when a trailer carries a tool session URL. A `Co-authored-by` trailer naming the tool is allowed. The workflow is a copy of the synced template in `.claude/skills/writing-pull-requests/templates/`; change it in `UAMS-Web/uams-claude-skills`, never here. The job is not a required check.
 

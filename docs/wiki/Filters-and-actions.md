@@ -1,7 +1,5 @@
 # Filters and actions
 
-Written against v1.4.5.5.
-
 The hooks a theme or another plugin can use to change what `[uamswp_news]` requests, keeps and prints. They run in the order listed for each shortcode.
 
 ## Actions

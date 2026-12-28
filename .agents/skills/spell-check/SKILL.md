@@ -43,14 +43,14 @@ The sync never writes `package.json`, `scripts/` or `.github/`, so three things 
 | (a `package.json` line) | `package.json` | Add `"spell": "node scripts/spell.mjs"` under `scripts` and `cspell` under `devDependencies`, then `npm install`. |
 | `spell-job.yml` | `.github/workflows/ci.yml`, under `jobs:` | A snippet, not a workflow. Needs no PHP, so it stands outside the `needs:` chain. |
 
-The local CI runner's `spell` job (`local-ci.app-jobs.json`) runs the same `npm run spell`, so the local gate and the Actions job agree.
+In a repository that carries the local CI runner, the runner's `spell` job (`local-ci.app-jobs.json`) runs the same `npm run spell`, so the local gate and the Actions job agree. A repository without the runner has only the Actions job.
 
 `npm run spell` exits 0 when cspell passed over at least `MINIMUM_FILES` files, 1 when it reported a word, and 2 when it cannot be trusted: cspell is not installed, it printed no count, or it checked too few files. A glob that stops matching makes cspell report `Files checked: 0`, which on some versions and flags exits 0; the script reads the count itself instead of trusting the exit status.
 
 ## Adopting it in a repository that has its own spell check
 
 1. A repository that lists `php` already receives the setup. Otherwise add `spell` to its `profiles` in `shared/manifest.json` (a change in UAMS-Web/uams-claude-skills) and sync. An existing `cspell.json` and `project-words.txt` are kept; the shared words the file lacks are added.
-2. Compare the repository's `cspell.json` with the template and bring over what it lacks: `"language": "en"`, the `project-words` dictionary with `"addWords": true`, and the `ignorePaths` for `vendor/`, `node_modules/`, built assets, lock files and the three trees the sync writes (`.claude/`, `.agents/`, `.cursor/`). Those three are ignored because their spelling is checked at the source in UAMS-Web/uams-claude-skills; a repository that keeps its own skills or rules there narrows the entry. The template's comments say why each is there.
+2. Compare the repository's `cspell.json` with the template and bring over what it lacks: `"language": "en"`, the `project-words` dictionary with `"addWords": true`, and the `ignorePaths` for `vendor/`, `node_modules/`, built assets, lock files, PHPStan's result cache (`.phpstan/`, the `tmpDir` of the shared templates) and the three trees the sync writes (`.claude/`, `.agents/`, `.cursor/`). Those three are ignored because their spelling is checked at the source in UAMS-Web/uams-claude-skills; a repository that keeps its own skills or rules there narrows the entry. The template's comments say why each is there.
 3. Copy `spell.mjs` and the `package.json` line, unless the repository already has a script that fails on zero files.
 4. Run `npm run spell`. Fix each flagged word in the prose before adding it to a dictionary.
 
