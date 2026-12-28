@@ -1,7 +1,5 @@
 # Filtering by category, tag or post
 
-Written against v1.4.5.5.
-
 A news list usually needs only part of a site's posts: one category, one tag, or a few chosen articles. Four attributes narrow the request:
 
 | To show | Use | Example |

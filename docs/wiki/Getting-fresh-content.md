@@ -1,7 +1,5 @@
 # Getting fresh content
 
-Written against v1.4.5.5.
-
 A list that does not show an article just published on the source site is usually being served from the cache. How long a result is kept depends on where it came from.
 
 | Source | Kept for | Cleared when |
